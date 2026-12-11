@@ -23,7 +23,7 @@ public:
             int node = q.front();
             q.pop();
             for(int i=0;i<n;i++) {
-                if((isConnected[node][i] == 1)) {
+                if(isConnected[node][i] == 1) {
                     if(vis[i] != 1) {
                         q.push(i);
                         vis[i] = 1;
