@@ -2,25 +2,34 @@ class Solution {
 public:
     int findCircleNum(vector<vector<int>>& isConnected) {
         int n = isConnected.size();
-        vector<bool> isvisited(n,false);
+        vector<int> vis(n,0);
         int ans = 0;
-        for(int i=0;i<isConnected.size();i++) {
-            if(!isvisited[i]) {
+        for(int i=0;i<n;i++) {
+            if(vis[i] != 1) {
+                helper(isConnected,vis,i);
                 ans++;
-                connected(isConnected,i,isvisited);
             }
         }
         return ans;
     }
 
-    void connected(vector<vector<int>>& isConnected,int node,vector<bool>& isvisited) {
-        if(isvisited[node]) return;
-        isvisited[node] = true;
-        for(int i=0;i<isConnected.size();i++) {
-            if(isConnected[node][i] == 1) {
-                connected(isConnected,i,isvisited);
+    void helper(vector<vector<int>>& isConnected, vector<int>& vis, int src) {
+        int n = isConnected.size();
+        vis[src] = 1;
+        queue<int> q;
+        q.push(src);
+
+        while(!q.empty()) {
+            int node = q.front();
+            q.pop();
+            for(int i=0;i<n;i++) {
+                if((isConnected[node][i] == 1)) {
+                    if(vis[i] != 1) {
+                        q.push(i);
+                        vis[i] = 1;
+                    }
+                }
             }
         }
     }
-
 };
